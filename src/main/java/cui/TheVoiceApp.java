@@ -32,13 +32,37 @@ public class TheVoiceApp {
         System.out.println();
         ArtiestDTO[] artiesten = dc.geefArtiestenMetStem(stem);
         if (artiesten.length == 0)
-            System.out.printf("Geen artiesten met %s stem in dit team.%n", stem.name().toLowerCase());
+            System.out.printf("Geen artiesten met %sstem in dit team.%n", stem.name().toLowerCase());
         else {
-            System.out.printf("Artiesten met %s stem:%n", stem.name().toLowerCase());
+            System.out.printf("Artiesten met %sstem:%n", stem.name().toLowerCase());
             for (ArtiestDTO a : artiesten) {
                 System.out.printf("- %s %s (%d jaar)%n", a.voornaam(), a.naam(), a.leeftijd());
             }
         }
+    }
+
+    private void kiesEnToonBattleDuo() {
+        ArtiestDTO[] duo = dc.geefWillekeurigBattleDuo();
+        if (duo.length == 0)
+            System.out.println("Onvoldoende artiesten om een battle duo te vormen...");
+        else
+            System.out.printf("De battle is tussen %s %s en %s %s!%n%n", duo[0].voornaam(), duo[0].naam(),
+                    duo[1].voornaam(), duo[1].naam());
+    }
+
+    private void toonWinnaar() {
+        ArtiestDTO winnaar = dc.geefWinnaar();
+        if (winnaar == null)
+            System.out.println("Er is nog geen winnaar gekend...");
+        else
+            System.out.printf("De winnaar is de %d-jarige %s %s!!!%n", winnaar.leeftijd(), winnaar.voornaam(),
+                    winnaar.naam());
+    }
+
+    private void laatArtiestVertrekken() {
+        System.out.print("Geef de naam van de artiest die het team moet verlaten > ");
+        String naam = invoer.nextLine();
+        dc.laatArtiestVertrekken(naam);
     }
 
     private Stem geefStem() {
@@ -58,30 +82,6 @@ public class TheVoiceApp {
         } while (!geldigeKeuze);
         invoer.nextLine();
         return Stem.values()[keuze - 1];
-    }
-
-    private void kiesEnToonBattleDuo() {
-        ArtiestDTO[] duo = dc.geefWillekeurigBattleDuo();
-        if (duo.length == 0)
-            System.out.println("Onvoldoende artiesten om een battle duo te vormen...");
-        else
-            System.out.printf("De battle is tussen %s %s en %s %s!%n%n", duo[0].voornaam(), duo[0].naam(),
-                    duo[1].voornaam(), duo[1].naam());
-    }
-
-    private void laatArtiestVertrekken() {
-        System.out.print("Geef de naam van de artiest die het team moet verlaten > ");
-        String naam = invoer.nextLine();
-        dc.laatArtiestVertrekken(naam);
-    }
-
-    private void toonWinnaar() {
-        ArtiestDTO winnaar = dc.geefWinnaar();
-        if (winnaar == null)
-            System.out.println("Er is nog geen winnaar gekend...");
-        else
-            System.out.printf("De winnaar is de %d-jarige %s %s!!!%n", winnaar.leeftijd(), winnaar.voornaam(),
-                    winnaar.naam());
     }
 
     private void toonMenu() {
