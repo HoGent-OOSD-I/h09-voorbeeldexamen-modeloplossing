@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Team {
+    private static final int MIN_TEAM_GROOTTE = 5;
+    private final SecureRandom random = new SecureRandom();
+
     private List<Artiest> artiesten;
     private String coachNaam;
     private String coachVoornaam;
@@ -39,9 +42,8 @@ public class Team {
     public Artiest[] geefWillekeurigBattleDuo() {
         if (artiesten.size() < 2)
             return new Artiest[0];
-        SecureRandom sr = new SecureRandom();
-        int indexArtiest1 = sr.nextInt(artiesten.size());
-        int indexArtiest2 = sr.nextInt(artiesten.size() - 1);
+        int indexArtiest1 = random.nextInt(artiesten.size());
+        int indexArtiest2 = random.nextInt(artiesten.size() - 1);
         if (indexArtiest2 >= indexArtiest1)
             indexArtiest2++;
         return new Artiest[]{artiesten.get(indexArtiest1), artiesten.get(indexArtiest2)};
@@ -66,8 +68,9 @@ public class Team {
     }
 
     private void setArtiesten(List<Artiest> artiesten) {
-        if (artiesten == null || artiesten.size() < 5)
-            throw new IllegalArgumentException("Een team moet minstens 5 artiesten hebben");
+        if (artiesten == null || artiesten.size() < MIN_TEAM_GROOTTE)
+            throw new IllegalArgumentException(String.format("Een team moet minstens %d artiesten hebben",
+                    MIN_TEAM_GROOTTE));
         this.artiesten = new ArrayList<>(artiesten);
     }
 
